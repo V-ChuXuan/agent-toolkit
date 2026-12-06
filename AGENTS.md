@@ -108,11 +108,11 @@ Run the smallest relevant checks and report observed results and gaps.
 - When inside a managed workspace, project rules own development methods,
   technical constraints and verification; the enclosing workspace rules govern
   shared resources, cross-project operations and safety.
-- In a Trellis-managed workspace, root Trellis alone owns task lifecycle,
-  execution permission and owned paths. Keep task records there; never initialize
-  project-local `.trellis/` or copy its managed block. Resolve the enclosing root
-  before calling its scripts by absolute path. Standalone users run the checks
-  above directly; Trellis is not an asset runtime dependency.
+- When inside a managed workspace (such as a Home Repo layout), the enclosing
+  workspace rules own cross-project navigation and shared safety boundaries; this
+  project keeps its own history in its own Git. Do not initialize a project-local
+  task system. Standalone users run the checks above directly; no workspace tool is
+  an asset runtime dependency.
 - Before writes, confirm this project, applicable nested instructions, execution
   directory and task scope. A command workdir does not relocate a session or prove
   that instructions reloaded. Verify actual host state separately.
