@@ -1,81 +1,30 @@
 # Agent Toolkit
 
-## Purpose
+分享从个人实践提炼的可移植智能体提示词、技能、MCP 集成、钩子和工作模式。个人配置、凭据和安装状态留在仓库外。
 
-Share reusable Agent prompts, Skills, MCP integrations, Hooks and working patterns.
-Publish portable assets extracted from personal practice; keep personal profiles,
-credentials and runtime installation state outside this repository.
+## 目录与开发
 
-## Code Map and Stack
+- `skills/readme-writer/` 包含 Markdown 技能、参考资料和 Python 标准库脚本。`hooks/session-title/` 包含 Python 标准库核心与测试、Codex 适配器和 Pi TypeScript 适配器。
+- `prompts/`、`mcp/`、`patterns/`、`experiments/` 按类别存放资源，空类别须标明。基线为 Python 3.11+，无需共享服务、数据库、网页应用或安装依赖。宿主集成另有前提。
+- 先查调用者和测试。行为变化做针对性回归，内容变化检查文档。可由原生子智能体分工实现，主智能体负责集成和发布。准备共享源码时不得运行或改写已安装副本。
 
-- `skills/readme-writer/`: Markdown Skill, references and standard-library Python helpers.
-- `hooks/session-title/`: standard-library Python core/tests; Codex adapter and Pi TypeScript adapter.
-- `prompts/`, `mcp/`, `patterns/`, `experiments/`: asset categories; empty categories are documented as such.
-- No shared service, database, web application or dependency installation is required.
-- Python 3.11+ is the project baseline. Host integrations have their own prerequisites.
+## 开发约定
 
-## Development Workflow
+- 先检查调用链和影响，明确可观察的验收标准。事实靠查证，重要产品决策询问用户。沿用现有模式，最小改动，保留无关修改与错误处理。
+- 不为假设的并发或安全问题擅自扩展范围。确需增加复杂度时，先说明故障、发生概率的依据或不确定性、实现与维护成本，征得用户同意。省略不必要的保护，仍须校验输入、控制访问、保障数据完整性并修复已证实的故障。
+- 沿用项目提交规范。采用 Conventional Commits 时，AI 实质编写或修改了提交内容才用 `type(scope): [AI] description`。仅起草提交消息无须标记。标记只说明参与，不代表已审查、已验证或获准提交和推送。禁止虚构工具、模型或共同作者。
 
-Inspect callers and tests before changing an asset. Use focused regression tests
-for behavior changes and documentation checks for content changes. Native subagents
-may implement bounded slices; the main agent owns integration and publication.
-Do not run or rewrite the installed copies while preparing shareable source assets.
+## 前端一致性
 
-Understand the affected flow before editing, reuse existing patterns, keep changes
-surgical and define observable acceptance. Resolve facts by inspection; ask for
-material product decisions. Preserve unrelated edits and existing error handling.
+- 目前没有界面。仅在明确要求时开发，先读上层工作区已有的 `DESIGN.md` 并遵守项目细则。独立检出不能依赖维护者本机路径。
+- 复用组件、设计令牌与获准依赖。复杂交互优先使用成熟且源码可在本地查看和调整的组件，保持无障碍、设计一致性并遵守上游许可。有明确缺口且获批后才能添加功能重叠的库。
+- React 项目没有现成方案时，可参考 shadcn/ui 的 Nova 风格、Lucide 图标、Motion 动画、react-resizable-panels 分栏、dnd-kit 拖拽和 Zustand 共享状态。原生布局与局部状态够用就沿用。先检查框架和已装版本兼容性，不照单安装或迁移。
 
-## Complexity Budget
+## 验证
 
-- Do not silently expand scope for theoretical robustness.
-- Before adding complexity for a speculative race condition or security edge
-  case, explain the concrete failure mode, evidence of likelihood (or uncertainty),
-  and implementation/maintenance cost; obtain user buy-in.
-- If the extra protection is unnecessary for the agreed scope, omit it and
-  continue the requested work.
-- This does not waive required input validation, access control, data-integrity
-  safeguards, or fixes for demonstrated failures.
+运行最小相关检查，报告实测结果与缺口。
 
-## Commit Attribution
-
-- Preserve the project's commit convention. For Conventional Commits, use
-  `type(scope): [AI] description` when AI materially authored or modified content
-  included in the commit.
-- Drafting only the commit message does not require the marker.
-- The marker records AI involvement, not review or verification status.
-- Do not invent tool/model attribution or co-author identities.
-- Commit attribution does not grant permission to commit or push.
-
-## Frontend Consistency
-
-- This project currently has no UI. If one is explicitly requested, read the
-  enclosing workspace `DESIGN.md` when available and follow any project-specific
-  design rules. A standalone checkout must not require a maintainer's local path.
-- Reuse existing components, design tokens, and approved dependencies. Prefer
-  mature libraries over custom implementations of complex behavior.
-- Prefer UI components whose source can be inspected and adapted locally;
-  preserve accessibility and upstream license requirements.
-- Keep one coherent design language. Do not add overlapping libraries without
-  a concrete gap and approval.
-
-### Reference Stack — Examples for React Projects
-
-- UI components and visual style: shadcn/ui with Nova styling.
-- Icons: Lucide.
-- Animation: Motion.
-- Resizable panel layouts: react-resizable-panels.
-- Drag and drop: dnd-kit.
-- Shared client state: Zustand.
-
-Use these examples as a starting point when the project has no established
-choice. Follow the existing project stack first; do not automatically install
-every example or migrate existing code to match this list. Use native layout
-and local component state when sufficient. Before adopting a library, check
-compatibility with the project's framework and installed versions.
-
-## Verification
-
-Run from the repository root, without services or credentials:
+在仓库根目录运行，无需服务或凭据。
 
 ```sh
 python -B -X utf8 skills/readme-writer/scripts/selftest.py
@@ -83,45 +32,11 @@ python -B -X utf8 -m unittest discover -s hooks/session-title -p "test_*.py" -q
 python -B -X utf8 skills/readme-writer/scripts/check_readme.py README.md
 ```
 
-Review public files for machine paths, personal profiles, secrets, broken relative
-links and license notices. A passing Python test suite does not prove host UI
-renaming, Pi/OMP compatibility or live model behavior. Report those limits.
+检查公开文件中的本机路径、个人配置、秘密信息、失效相对链接与许可声明。Python 测试通过不能证明宿主界面改名、Pi/OMP 兼容或真实模型行为，报告时注明限制。
 
-Run the smallest relevant checks and report observed results and gaps.
+## 数据与授权
 
-## Domain and Data Constraints
-
-- Preserve safety gates and input/output behavior when removing personal examples.
-- Fixtures must be self-contained; tests cannot depend on an enclosing workspace.
-- Do not include session histories, personal project aliases, account secrets or
-  real user data. Generic example values and detector fixtures are allowed.
-- Repository assets are the maintenance source once explicitly adopted. Existing
-  `.codex`/`.agents` installation copies and global discovery links are separate;
-  copying an asset does not change those installations or keep copies in sync.
-- Every asset records purpose, trigger, inputs, outputs, dependencies, validation,
-  status and version. Preserve upstream attribution and license notices.
-- Status is `draft`, `experimental`, `stable` or `retired`; do not imply that an
-  unimplemented category or untested integration is available.
-
-## Workspace Integration
-
-- When inside a managed workspace, project rules own development methods,
-  technical constraints and verification; the enclosing workspace rules govern
-  shared resources, cross-project operations and safety.
-- When inside a managed workspace (such as a Home Repo layout), the enclosing
-  workspace rules own cross-project navigation and shared safety boundaries; this
-  project keeps its own history in its own Git. Do not initialize a project-local
-  task system. Standalone users run the checks above directly; no workspace tool is
-  an asset runtime dependency.
-- Before writes, confirm this project, applicable nested instructions, execution
-  directory and task scope. A command workdir does not relocate a session or prove
-  that instructions reloaded. Verify actual host state separately.
-- Keep runtime state project-local where the host supports it; ignore .omx/ in Git.
-  Preserve user pauses, host permissions and external/destructive authorization.
-
-## Project Authorization
-
-No automatic commits or publication by default. Require explicit session
-authorization for commits, push, release, deployment, paid/production calls and
-destructive user-data changes. Preserve installed host configuration unless
-the user explicitly requests an installation change.
+- 移除个人示例时保留安全检查和输入输出行为。测试样本自足，不依赖上层工作区。禁收会话历史、个人项目别名、账号秘密或真实用户数据，允许通用示例和检测样本。
+- 明确采用后以仓库资源为维护源。复制资源不会修改或同步 `.codex`、`.agents` 安装副本和全局发现链接。
+- 每项资源记录用途、触发条件、输入输出、依赖、验证、状态与版本，保留上游署名和许可声明。状态限 `draft`、`experimental`、`stable`、`retired`。未实现类别和未测集成不得宣称可用。
+- 默认不自动提交或发布。提交、推送、发布、部署、收费或生产调用及破坏性用户数据变更须本次会话明确授权。除非用户明确要求变更安装，否则保留宿主配置。
