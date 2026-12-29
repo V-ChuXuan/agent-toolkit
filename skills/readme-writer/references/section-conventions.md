@@ -1,8 +1,9 @@
 # Section conventions
 
-How each section is built, once the matrix says it is enabled. These are the
-conventions a reader can feel but rarely names, and the ones a rewrite most often
-drops.
+Use these conventions for sections selected with the matrix.
+Check the recommended order, screenshot content and
+measurement sources manually. `check_readme.py` can flag broken local links,
+licence issues and, with `--previous`, dropped sections.
 
 ## Masthead
 
@@ -84,13 +85,14 @@ Follow License → Credits → a short Star invitation, as in
 
 ## Numbers
 
-- Every number carries its conditions: sample, runs, model or hardware, setup.
-- Every number has a data file and one command that reproduces it.
+- For each measurement, report the sample, runs, model or hardware and setup.
+- Give the command that reproduces the result or link to the data file behind it.
+  Without a run record, mark the measurement as "not run in this review".
 - A number is expanded once. Other places cite it with a link.
 - After re-measuring, search every copy — README, the other language, `docs/`,
   the site — for the old value and change all of them.
 - A small sample is written as a sentence ("about 18× fewer tokens in a small
-  test, [details](bench/README.md)"), not as a headline table.
+  test, `[details](bench/README.md)`"), not as a headline table.
 - Unfavourable numbers get one honest sentence explaining why, then a link.
 
 ## Honest limits

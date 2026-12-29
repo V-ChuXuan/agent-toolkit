@@ -29,7 +29,7 @@ python -B -X utf8 hooks/session-title/session_title.py validate --title "Example
 - 先完成首个实质任务，在发送最终答复前请求宿主原生标题工具改名一次。
 - 自动标题只在用户明确切换主题或要求改名时复核，不按每轮追问改名。
 - 自动标题最多复核更新 2 次；用户改过标题后进入人工锁定状态。
-- 首次改名请求未被宿主执行时，短暂冷却后最多重试 3 次。
+- 首次改名请求未被宿主执行时，短暂冷却后最多再重试 2 次（含首次共 3 次请求）。
 - 首选格式为 `类型 | 对象 | 持续目标`；缺少稳定类型或对象时降为 `对象 | 持续目标`。
 - `意图·对象 | 任务` 仅作为旧宿主兼容格式，三级标题的前两段不得含 `·`。
 - 目标 24 个 Unicode 字符，超过 32 个字符附 warning，硬上限 40 个字符。
@@ -102,7 +102,7 @@ session-title/
 
 `prepare` 返回 `action=request_title` 或 `action=skip` 与 reason。首次命名使用 `mode=initial`；主题复核使用 `mode=review` 并携带当前自动标题。JSON 中的 context 可包含完整 cwd 和 profile aliases，用于本地适配；不会保存原始 prompt。Codex 注入的消息仅保留目录提示、相对路径、领域词、当前标题和命名要求，不包含原始 prompt、session id 或核心生成的最终标题。
 
-`validate` 从 `--title` 或标准输入的 `title` 字段读取标题，返回 valid、reason、title、chars；超过软上限时附 warning。它接受三级、二级和旧兼容两级格式，拒绝空段、错误分隔符数量、三级混入 `·` 和超过硬上限的标题。CLI 的 `--format json|text` 放在子命令前。进程退出码为 0，调用方需检查 action/valid，不能仅据退出码判断命名成功。
+`validate` 从 `--title` 或标准输入的 `title` 字段读取标题，返回 valid、reason、title、chars；超过软上限时附 warning。它接受三级、二级和旧兼容两级格式，拒绝空段、错误分隔符数量、三级标题前两段混入 `·` 和超过硬上限的标题。CLI 的 `--format json|text` 放在子命令前。进程退出码为 0，调用方需检查 action/valid，不能仅据退出码判断命名成功。
 
 ## 宿主接入
 

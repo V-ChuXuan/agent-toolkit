@@ -50,7 +50,7 @@ There is no unified installer. Copy a complete asset directory or let your host 
 
 - **Skills**: read `SKILL.md` and keep `references/` and `scripts/`. README Writer requires explicit invocation; merely mentioning README does not activate it.
 - **Hooks**: read the inputs, outputs and host limitations before connecting them. Preserve a way to restore the existing configuration.
-- **Prompts, MCP and Patterns**: there is no installable content yet. Future assets will have their own guides.
+- **Prompts, MCP and Patterns**: there is no installable content yet. Follow each category guide when adding assets.
 
 Repository files are the maintenance source. Files installed under `.codex/hooks`, `.codex/skills`, `.agents/skills` or global directories are installation or adaptation copies. **Copying does not change an existing entry point or establish automatic synchronization.** Review differences and run asset validation before updating an installed copy.
 
@@ -71,7 +71,7 @@ Changing status updates the asset guide and index. It does not install, uninstal
 
 1. Choose the category and name the asset after a concrete problem. Check the index for overlap.
 2. Extract the reusable method. Replace personal project names, fixed paths, account information and private data with inputs or explicit examples.
-3. Use `skills/<name>/SKILL.md` for a Skill and a dedicated README for other assets. Preserve required scripts, references and attribution.
+3. Use `skills/<name>/SKILL.md` for a Skill. [Patterns](patterns/README.md) may keep all required fields in a single `patterns/<name>.md` file. Other assets need a dedicated README. Preserve required scripts, references and attribution.
 4. Complete the fields below, run the smallest relevant validation and add an index entry. State what remains unverified.
 
 | Field | Minimum content |
@@ -99,13 +99,13 @@ python -B -X utf8 -m unittest discover -s hooks/session-title -p "test_*.py" -q
 python -B -X utf8 skills/readme-writer/scripts/check_readme.py README.md --pair README.en.md
 ```
 
-Self-checks and unit tests cover script rules, inputs, outputs and controlled fixtures. The documentation checker covers structure and links, not the truth of claims. Real hosts, model quality and external services need separate validation as described in the asset guide.
+Self-checks and unit tests cover script rules, inputs, outputs and controlled fixtures. The documentation checker covers structure and links. Verify asset counts, statuses and factual claims manually. Real hosts, model quality and external services need separate validation as described in the asset guide.
 
 The commands above were run in an isolated temporary copy on Windows with Python 3.15.0. Self-checks and unit tests passed; bilingual documentation checks reported no errors or warnings. This does not establish runtime support on other Python versions or operating systems.
 
 ## Limitations
 
-Both available assets are `experimental`. Model output quality, automatic Codex Desktop renaming and current Pi/OMP compatibility were not verified in this run. A Hook cannot supply native capabilities that its host lacks.
+All three indexed assets are `experimental`. Status labels alone do not establish that installation, rollback or host compatibility has been tested. Model output quality, automatic Codex Desktop renaming and current Pi/OMP compatibility were not verified in this run. A Hook cannot supply native capabilities that its host lacks.
 
 The repository does not yet provide a unified installer, automatic synchronization or a ready-to-run MCP service. Prompts, MCP, Patterns and Experiments currently contain directory guides only.
 

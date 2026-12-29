@@ -50,7 +50,7 @@
 
 - **Skills**：从资产 README 进入 `SKILL.md`，连同 `references/` 和 `scripts/` 使用。README Writer 需要明确调用，不因文档中出现 README 一词自动启用。
 - **Hooks**：先阅读输入输出和宿主限制，再按说明接入；保留已有配置的恢复方式。
-- **Prompts、MCP、Patterns**：当前暂无可安装内容，后续资产会提供独立说明。
+- **Prompts、MCP、Patterns**：当前暂无可安装内容，新增时遵循各分类的目录说明。
 
 本仓库中的文件是后续维护源。已经安装在 `.codex/hooks`、`.codex/skills`、`.agents/skills` 或全局目录的副本属于安装或适配位置。**复制文件不会改变现有安装入口，也不会建立自动同步。** 更新安装副本前应先检查差异，再运行该资产的验证。
 
@@ -71,7 +71,7 @@
 
 1. 选择对应目录，以一个具体问题命名资产；先搜索索引，避免重复。
 2. 提取通用做法，把个人项目名、固定路径、账号信息和私有数据替换为参数或明确的示例。
-3. Skill 使用 `skills/<name>/SKILL.md`，其余资产使用独立 README；保留实际依赖的脚本、引用资料与来源声明。
+3. Skill 使用 `skills/<name>/SKILL.md`，[Patterns](patterns/README.md) 可用单文件 `patterns/<name>.md` 写全下表字段，其他资产使用独立 README。保留实际依赖的脚本、引用资料与来源声明。
 4. 写全下表，运行最小验证，再在本页索引中登记。未验证的部分直接标明。
 
 | 字段 | 最低要求 |
@@ -99,13 +99,13 @@ python -B -X utf8 -m unittest discover -s hooks/session-title -p "test_*.py" -q
 python -B -X utf8 skills/readme-writer/scripts/check_readme.py README.md --pair README.en.md
 ```
 
-自检和单测覆盖脚本规则、输入输出与受控夹具。文档检查器检查结构和链接，不证明正文主张；真实宿主、模型质量和外部服务需要按资产说明另行验证。
+自检和单测覆盖脚本规则、输入输出与受控夹具。文档检查器检查结构和链接，资产数量、状态和正文主张需人工核对。真实宿主、模型质量和外部服务需要按资产说明另行验证。
 
 上述命令在独立临时副本中执行，环境为 Windows、Python 3.15.0。自检和单测通过，双语文档检查无错误或警告。该结果不代表其他 Python 版本或操作系统的运行验证。
 
 ## 什么时候不该用
 
-当前资产均为 `experimental`。模型输出质量、Codex Desktop 自动改名和 Pi/OMP 当前兼容性未在本次验证；缺少宿主所需原生能力时，Hook 无法替代它。
+索引中的三项资产均为 `experimental`。状态标签不能证明安装、回滚或宿主兼容性。模型输出质量、Codex Desktop 自动改名和 Pi/OMP 当前兼容性未在本次验证；缺少宿主所需原生能力时，Hook 无法替代它。
 
 需要统一安装器、自动同步或现成 MCP 服务时，当前仓库尚不能提供。Prompts、MCP、Patterns 和 Experiments 目前只有目录说明。
 

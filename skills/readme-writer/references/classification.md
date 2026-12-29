@@ -104,9 +104,10 @@ translated sentence by sentence.
 ## Bilingual heading map
 
 Use the English heading as the canonical name in `README.en.md` and the Chinese one
-in `README.md`. `scripts/check_readme.py --pair` reads this table to report
-missing or reordered sections. Only H2 and deeper headings are compared; the H1
-is the project name and may stay identical in both files.
+in `README.md`. `scripts/check_readme.py --pair` compares heading counts and
+levels across both files. It uses this map to check H2 names and order only.
+Renaming an H3 can pass without a warning. Apply the project-type matrix and
+its exceptions manually.
 
 <!-- heading-map:start -->
 | English | 中文 |
@@ -130,6 +131,8 @@ is the project name and may stay identical in both files.
 | License | 许可证 |
 <!-- heading-map:end -->
 
-A heading that is not in this table is compared as raw text, so a new section
-will report drift until it is added here. That is deliberate: the map is also
-the record of which sections were agreed.
+An unmapped H2 triggers a map warning and skips the H2 absence and order
+checks for that pair. A missing or empty map leaves only language-independent
+checks. Review custom sections manually. The number check compares sorted
+matches from prose, skipping URLs, inline code and list markers. Verify exact
+values and their context in both files.

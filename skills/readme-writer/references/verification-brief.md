@@ -27,8 +27,9 @@ Check in this order:
    Point at the code (file:line). For a default value, read the code that uses
    the value, not a comment or .env.example.
 2. Numbers. Every measured number carries its conditions (sample, runs, model or
-   hardware, setup) and the command or data file that produced it. The same
-   number must not differ between the two README files or the linked docs.
+   hardware, setup) and a reproduction command or a link to the underlying
+   data file. Compare values across both READMEs and linked docs. Without a
+   run record, mark the measurement as "not run in this review".
 3. Commands. Every install and usage command exists and works in the order given.
    A command that was not run must carry the "Not run while writing this README"
    line and a reason.
@@ -40,6 +41,9 @@ Check in this order:
    running the command on a small sample and reading the output.
    Reconcile the flag table against `--help`: every documented flag must exist,
    and every existing flag must be documented or deliberately left out.
+   `--help-text` only looks for long options from help (except `--help`) as
+   substrings in the README. Check short aliases and the reverse direction
+   manually. Only execution records can confirm invocation order and extrema.
 4. Badges. Version, runtime and licence badges match the manifest and files.
 5. Omissions. User-visible commands, settings and hard limits that neither the
    README nor the linked docs mention.
@@ -71,5 +75,7 @@ file paths in English.
 3. Resolve `<skill-dir>` to the absolute directory containing the loaded
    `SKILL.md`, then run `python "<skill-dir>/scripts/check_readme.py" "<repo>/README.md" --pair "<repo>/README.en.md"`
    for the actual files in scope; omit `--pair` for a single-file request.
+   Confirm separately that the reviewer did not write the draft. The checker
+   cannot verify reviewer independence.
 4. For a large rewrite, send the changed sections back to the same reviewer once.
 5. At delivery, say which findings changed the text.
